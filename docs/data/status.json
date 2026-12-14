@@ -1,12 +1,12 @@
 {
   "check_outcome": "success",
-  "job_status": "success",
+  "job_status": "failure",
   "message": "SPPU dashboard fetch and comparison completed successfully.",
   "error_summary": "",
-  "updated_at": "2026-12-14T16:02:48+00:00",
-  "run_id": "49329497009",
+  "updated_at": "2026-12-14T16:08:28+00:00",
+  "run_id": "49330779851",
   "run_attempt": "1",
-  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/49329497009",
-  "current_result_count": null,
+  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/49330779851",
+  "current_result_count": 526,
   "duration_seconds": null
-}\n
+}
