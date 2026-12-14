@@ -180,6 +180,142 @@ def removal_message(result: dict[str, Any], detected_at: str) -> str:
     )
 
 
+
+def telegram_api(method: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        raise RuntimeError("TELEGRAM_BOT_TOKEN secret is required.")
+    response = requests.post(
+        f"https://api.telegram.org/bot{token}/{method}",
+        json=payload or {},
+        timeout=TIMEOUT,
+    )
+    response.raise_for_status()
+    data = response.json()
+    if not data.get("ok"):
+        raise RuntimeError(f"Telegram API error in {method}: {data}")
+    return data
+
+
+def send_telegram_reply(chat_id: str | int, message: str) -> None:
+    telegram_api("sendMessage", {
+        "chat_id": chat_id,
+        "text": message,
+        "disable_web_page_preview": True,
+    })
+
+
+def process_telegram_commands() -> None:
+    """Process queued bot commands during each GitHub Actions monitor run."""
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    allowed_chat = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not allowed_chat:
+        log.info("Telegram command polling skipped: bot secrets are not configured.")
+        return
+
+    try:
+        state = load_state()
+        offset = int(state.get("telegram_update_offset", 0))
+        updates = telegram_api("getUpdates", {
+            "offset": offset,
+            "timeout": 0,
+            "allowed_updates": ["message"],
+        }).get("result", [])
+
+        for update in updates:
+            update_id = int(update.get("update_id", 0))
+            message = update.get("message") or {}
+            chat = message.get("chat") or {}
+            chat_id = str(chat.get("id", ""))
+            text = (message.get("text") or "").strip()
+            command = text.split()[0].split("@")[0].lower() if text.startswith("/") else ""
+
+            # Only the configured private chat can control/query this monitor.
+            if chat_id == allowed_chat and command:
+                if command in ("/start", "/help"):
+                    reply = (
+                        "SPPU Result Monitor commands:\n"
+                        "/status - Monitoring health and last check\n"
+                        "/check - Run an immediate result check\n"
+                        "/history - Recently missing results\n"
+                        "/results - Current and tracked result counts\n"
+                        "/last - Details of the last successful check\n"
+                        "/help - Show this help"
+                    )
+                elif command == "/status":
+                    reply = (
+                        "🟢 SPPU monitor is configured.\n"
+                        f"Last successful check: {state.get('last_successful_check') or 'Not yet available'}\n"
+                        f"Tracked entries: {len(state.get('results', {}))}\n"
+                        f"Last current result count: {state.get('last_result_count', 'Unknown')}\n"
+                        f"Last removals: {state.get('last_removal_count', 0)}"
+                    )
+                elif command == "/results":
+                    records = state.get("results", {})
+                    missing = sum(1 for item in records.values() if item.get("missing_alerted"))
+                    current = state.get("last_result_count", len(records) - missing)
+                    reply = (
+                        "📊 SPPU result counts\n"
+                        f"Currently listed (last check): {current}\n"
+                        f"Tracked in history: {len(records)}\n"
+                        f"Previously listed and now missing: {missing}"
+                    )
+                elif command == "/last":
+                    reply = (
+                        "🕒 Last successful SPPU check\n"
+                        f"Time (UTC): {state.get('last_successful_check') or 'Not yet available'}\n"
+                        f"Current results: {state.get('last_result_count', 'Unknown')}\n"
+                        f"Missing in last check: {state.get('last_removal_count', 0)}"
+                    )
+                elif command == "/history":
+                    missing_items = [
+                        item for item in state.get("results", {}).values()
+                        if item.get("missing_alerted")
+                    ]
+                    missing_items.sort(
+                        key=lambda item: item.get("missing_detected_at", ""),
+                        reverse=True,
+                    )
+                    if not missing_items:
+                        reply = "✅ No confirmed result removals are recorded."
+                    else:
+                        lines = ["🚨 Recently detected missing results:"]
+                        for item in missing_items[:10]:
+                            lines.append(
+                                f"• {item.get('title', 'Unknown result')} "
+                                f"({item.get('result_date', 'Date unavailable')})"
+                            )
+                        reply = "\n".join(lines)
+                elif command == "/check":
+                    send_telegram_reply(chat_id, "⏳ Starting an immediate SPPU check...")
+                    try:
+                        outcome = run_once()
+                        refreshed = load_state()
+                        reply = (
+                            f"✅ Immediate check completed: {outcome}\n"
+                            f"Current results: {refreshed.get('last_result_count', len(refreshed.get('results', {})))}\n"
+                            f"Last successful check (UTC): {refreshed.get('last_successful_check')}"
+                        )
+                    except Exception as exc:
+                        log.exception("Telegram-requested check failed")
+                        reply = f"⚠️ Immediate check failed: {str(exc)[:700]}"
+                else:
+                    reply = "Unknown command. Send /help to see available commands."
+
+                send_telegram_reply(chat_id, reply)
+
+            # Reload before saving the offset: /check may have updated monitoring state.
+            latest_state = load_state()
+            latest_state["telegram_update_offset"] = update_id + 1
+            save_state(latest_state)
+            state = latest_state
+
+        if updates:
+            log.info("Processed %d Telegram update(s).", len(updates))
+    except Exception:
+        # A temporary Telegram polling issue must not invalidate a successful SPPU check.
+        log.exception("Telegram command polling failed; normal monitoring remains unaffected.")
+
 def run_once() -> str:
     log.info("Fetching SPPU dashboard: %s", DASHBOARD_URL)
     current = fetch_results()
@@ -251,4 +387,7 @@ if __name__ == "__main__":
         run_once()
     except Exception:
         log.exception("Monitoring run failed; state was not advanced.")
+        # Still process queued commands (for example, /status) on a failed check.
+        process_telegram_commands()
         sys.exit(1)
+    process_telegram_commands()

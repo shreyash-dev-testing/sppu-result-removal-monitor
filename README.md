@@ -89,3 +89,22 @@ A static dashboard is included in `docs/index.html`. It displays the latest moni
 The dashboard has a manual control that opens the GitHub Actions workflow page. Use **Run workflow** there to start a manual check. A static page intentionally does not contain a GitHub token, so it cannot trigger privileged workflow runs directly.
 
 **Privacy note:** GitHub Pages on a free plan generally requires a public repository. If you enable public Pages, the dashboard and its published result titles/dates are publicly readable. Do not publish private credentials, student marks, seat numbers, or personal data. The state file in this project is intended to contain result listing metadata only.
+
+
+## Telegram bot commands
+
+The GitHub Actions workflow polls Telegram for commands during each monitor run.
+Send `/start` to your bot, then use:
+
+- `/status` — monitoring health and last successful check
+- `/check` — request an immediate SPPU check (processed when the next GitHub Actions run starts)
+- `/history` — list recently detected missing results
+- `/results` — current and tracked result counts
+- `/last` — details of the last successful check
+- `/help` — command list
+
+**Timing note:** GitHub Actions runs on the configured five-minute schedule, so commands are
+not instant. `/check` is handled when the next workflow run polls Telegram. It does not create
+a separate always-on bot server. The bot only responds to the Telegram chat matching
+`TELEGRAM_CHAT_ID`; keep both GitHub secrets private. Register the same commands with
+`@BotFather` using `/setcommands` so they appear in Telegram's menu.
