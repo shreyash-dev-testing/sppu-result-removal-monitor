@@ -1,7 +1,12 @@
 {
-  "check_outcome": "not_run",
-  "message": "Dashboard is installed. Waiting for the next workflow run.",
-  "updated_at": null,
-  "run_id": null,
-  "run_url": null
+  "check_outcome": "success",
+  "job_status": "success",
+  "message": "SPPU dashboard fetch and comparison completed successfully.",
+  "error_summary": "",
+  "updated_at": "2026-12-14T16:13:20+00:00",
+  "run_id": "49331810921",
+  "run_attempt": "1",
+  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/49331810921",
+  "current_result_count": 526,
+  "duration_seconds": null
 }
