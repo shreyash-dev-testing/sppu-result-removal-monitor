@@ -1,12 +1,18 @@
 {
   "check_outcome": "success",
   "job_status": "success",
+  "deploy_outcome": "not_reported_in_monitor_job",
+  "telegram_test_outcome": "success",
+  "telegram_test_at": "2026-12-14T16:25:30+00:00",
   "message": "SPPU dashboard fetch and comparison completed successfully.",
   "error_summary": "",
-  "updated_at": "2026-12-14T16:13:20+00:00",
-  "run_id": "49331810921",
+  "updated_at": "2026-12-14T16:25:30+00:00",
+  "run_id": "49334400156",
+  "run_number": "9",
   "run_attempt": "1",
-  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/49331810921",
+  "event_name": "workflow_dispatch",
+  "actor": "shreyash-dev-testing",
+  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/49334400156",
   "current_result_count": 526,
   "duration_seconds": null
 }
