@@ -2,12 +2,13 @@ name: SPPU Result Removal Monitor
 
 on:
   schedule:
-    # GitHub scheduled workflows use UTC. Runs every five minutes when capacity permits.
     - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: sppu-result-monitor
@@ -33,17 +34,84 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Check SPPU results
+        id: check
+        continue-on-error: true
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python monitor.py
 
-      - name: Save monitoring state
+      - name: Write dashboard status
+        if: always()
+        env:
+          CHECK_OUTCOME: ${{ steps.check.outcome }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          REPOSITORY: ${{ github.repository }}
+          SERVER_URL: ${{ github.server_url }}
+          STARTED_AT: ${{ github.event.repository.updated_at }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          outcome = os.getenv("CHECK_OUTCOME", "unknown")
+          run_id = os.getenv("RUN_ID", "")
+          repo = os.getenv("REPOSITORY", "")
+          data = {
+              "check_outcome": outcome,
+              "job_status": os.getenv("JOB_STATUS", "unknown"),
+              "message": (
+                  "SPPU dashboard fetch and comparison completed successfully."
+                  if outcome == "success"
+                  else "The monitoring step did not complete. Open the run logs for the exact error."
+              ),
+              "error_summary": "" if outcome == "success" else "Monitoring step outcome: " + outcome,
+              "updated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+              "run_id": run_id,
+              "run_attempt": os.getenv("RUN_ATTEMPT", ""),
+              "run_url": f"{os.getenv('SERVER_URL','https://github.com')}/{repo}/actions/runs/{run_id}" if run_id else "",
+              "current_result_count": None,
+              "duration_seconds": None
+          }
+          os.makedirs("docs/data", exist_ok=True)
+          with open("docs/data/status.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, indent=2)
+              f.write("\\n")
+          PY
+          if [ -f data/state.json ]; then cp data/state.json docs/data/state.json; fi
+
+      - name: Save monitoring and dashboard state
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/state.json
+          git add data/state.json docs/data/state.json docs/data/status.json
           if ! git diff --cached --quiet; then
-            git commit -m "Update SPPU monitoring state"
+            git commit -m "Update SPPU monitor and dashboard status"
             git push
           fi
+
+      - name: Fail workflow if monitor failed
+        if: steps.check.outcome != 'success'
+        run: exit 1
+
+  deploy-dashboard:
+    needs: monitor
+    if: always()
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout dashboard
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Upload dashboard
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy dashboard
+        id: deployment
+        uses: actions/deploy-pages@v4
