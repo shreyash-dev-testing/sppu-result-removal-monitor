@@ -1,128 +1,50 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>SPPU Result Monitor</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b1220">
+<title>SPPU Result Monitor | Control Centre</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--panel2:#172338;--line:#26364e;--muted:#9aabc2;--text:#edf4ff;--green:#35c98a;--red:#ff6877;--amber:#f4bd55;--blue:#76a9ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#162641 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-.wrap{max-width:1200px;margin:auto;padding:28px 20px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:22px}
-h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:-.5px}.sub{color:var(--muted);margin-top:5px}.actions{display:flex;gap:9px;flex-wrap:wrap}
-a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:650;cursor:pointer}
-a.primary{background:#176b4a;border-color:#23865f}.btn:hover{filter:brightness(1.12)}
-.banner{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:14px 16px;margin-bottom:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.status{display:flex;gap:10px;align-items:center;font-weight:750}.dot{width:11px;height:11px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px #f4bd5520}.dot.ok{background:var(--green);box-shadow:0 0 0 4px #35c98a20}.dot.bad{background:var(--red);box-shadow:0 0 0 4px #ff687720}
-.small{color:var(--muted);font-size:13px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:16px 0}
-.card,.panel{background:linear-gradient(180deg,#142137,#101a2b);border:1px solid var(--line);border-radius:14px;padding:17px}
-.metric{font-size:30px;font-weight:800;letter-spacing:-.8px;margin-top:6px}.label{color:var(--muted);font-size:13px}
-.section{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 0 10px}h2{font-size:18px;margin:0}
-.panel{padding:0;overflow:hidden}.panelhead{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:12px;align-items:center}
-.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:12px 15px;border-bottom:1px solid #26364e;font-size:13px}th{color:var(--muted);font-weight:650;background:#111d30}tr:last-child td{border-bottom:0}
-.pill{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:750;background:#27364c;color:#c8d8ef}.pill.ok{background:#123d31;color:#7ee2b7}.pill.bad{background:#4a202b;color:#ff9eaa}.pill.warn{background:#49391d;color:#ffd27c}
-.error{color:#ff9eaa;white-space:pre-wrap;overflow-wrap:anywhere}.empty{padding:22px;color:var(--muted);text-align:center}
-input{background:#0c1627;border:1px solid var(--line);border-radius:9px;padding:9px 11px;color:var(--text);min-width:210px}
-footer{color:var(--muted);font-size:12px;margin-top:24px}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.grid{grid-template-columns:1fr 1fr}.metric{font-size:25px}.wrap{padding:20px 12px 40px}}
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header class="top">
-    <div><h1>SPPU Result Monitor</h1><div class="sub">Result availability, monitoring health and recovery controls</div></div>
-    <div class="actions">
-      <button class="btn" id="refreshBtn">↻ Refresh</button>
-      <a class="btn primary" href="https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/workflows/monitor.yml" target="_blank" rel="noopener">▶ Open / Run monitor</a>
-      <a class="btn" href="https://onlineresults.unipune.ac.in/result/dashboard/default" target="_blank" rel="noopener">Official SPPU site ↗</a>
-    </div>
-  </header>
+:root{color-scheme:dark;--bg:#09111e;--panel:#111d30;--panel2:#17263d;--line:#2a3b55;--muted:#9eafc7;--text:#edf4ff;--green:#39ca8c;--red:#ff6978;--amber:#f2bd5b;--blue:#82b1ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#1b3150 0,transparent 38%),var(--bg);color:var(--text);font:14px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:1320px;margin:auto;padding:25px 20px 55px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}h1{font-size:clamp(24px,4vw,34px);margin:0;letter-spacing:-.6px}h2{font-size:18px;margin:0}.sub,.muted,.small{color:var(--muted)}.small{font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}a.btn,button.btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border-radius:9px;border:1px solid var(--line);background:var(--panel2);color:var(--text);text-decoration:none;font-weight:650;cursor:pointer}a.primary{background:#176b4a;border-color:#23865f}.banner,.panel,.metric{background:linear-gradient(180deg,#14233a,#101b2d);border:1px solid var(--line);border-radius:13px}.banner{padding:14px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}.health{display:flex;align-items:center;gap:10px;font-weight:750}.dot{width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px #f2bd5b20}.dot.ok{background:var(--green);box-shadow:0 0 0 4px #39ca8c20}.dot.bad{background:var(--red);box-shadow:0 0 0 4px #ff697820}.section{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:25px 0 10px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:13px}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{padding:15px}.metric .label{color:var(--muted);font-size:12px}.value{font-size:28px;font-weight:800;letter-spacing:-.7px;margin-top:5px}.value.sm{font-size:16px;letter-spacing:0}.panel{overflow:hidden}.panelhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.panelbody{padding:15px 16px}.statusgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:14px}.statusitem{background:#0d1829;border:1px solid #263750;border-radius:10px;padding:12px}.statusitem strong{display:block;margin-bottom:4px}.pill{display:inline-block;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:750;background:#293950;color:#d4e1f3}.pill.ok{background:#123d31;color:#7ee2b7}.pill.bad{background:#4a202b;color:#ff9eaa}.pill.warn{background:#49391d;color:#ffd27c}.pill.neutral{background:#26364c;color:#c9d9ee}.error{color:#ff9eaa;white-space:pre-wrap;overflow-wrap:anywhere}.success{color:#7ee2b7}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;min-width:650px}th,td{text-align:left;padding:11px 13px;border-bottom:1px solid #26364e;font-size:12px}th{color:var(--muted);font-weight:650;background:#101c2e}tr:last-child td{border-bottom:0}.empty{padding:20px;text-align:center;color:var(--muted)}input{background:#0c1627;border:1px solid var(--line);border-radius:8px;padding:8px 10px;color:var(--text);min-width:210px}.quicklinks{display:flex;gap:9px;flex-wrap:wrap}.note{padding:11px 13px;border-radius:9px;background:#17263b;color:var(--muted);font-size:12px}footer{color:var(--muted);font-size:11px;margin-top:25px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.statusgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.wrap{padding:18px 11px 40px}.grid,.grid.two,.statusgrid{grid-template-columns:1fr 1fr}.value{font-size:24px}}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div><h1>SPPU Result Monitor</h1><div class="sub">Monitoring control centre · status, results, alerts and recovery</div></div><div class="actions"><button class="btn" id="refresh">↻ Refresh data</button><a class="btn primary" href="https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/workflows/monitor.yml" target="_blank" rel="noopener">▶ Run / recover workflow</a><a class="btn" href="https://onlineresults.unipune.ac.in/result/dashboard/default" target="_blank" rel="noopener">Official SPPU ↗</a></div></header>
+<section class="banner"><div class="health"><span class="dot" id="healthDot"></span><span id="healthText">Loading monitor health…</span></div><div class="small" id="freshness">Reading published monitor data…</div></section>
 
-  <section class="banner">
-    <div class="status"><span class="dot" id="healthDot"></span><span id="healthText">Loading monitor status…</span></div>
-    <div class="small" id="updatedText">Waiting for dashboard data</div>
-  </section>
+<div class="section"><h2>01 · Live overview</h2><span class="small">Latest successful SPPU snapshot</span></div>
+<section class="grid"><div class="metric"><div class="label">Currently listed on SPPU</div><div class="value" id="currentCount">—</div></div><div class="metric"><div class="label">Total tracked in history</div><div class="value" id="trackedCount">—</div></div><div class="metric"><div class="label">Missing / removed</div><div class="value" id="removedCount">—</div></div><div class="metric"><div class="label">Removal alerts recorded</div><div class="value" id="alertCount">—</div></div></section>
 
-  <section class="grid">
-    <div class="card"><div class="label">Currently listed on SPPU</div><div class="metric" id="currentCount">—</div></div>
-    <div class="card"><div class="label">Previously tracked</div><div class="metric" id="trackedCount">—</div></div>
-    <div class="card"><div class="label">Marked missing / removed</div><div class="metric" id="removedCount">—</div></div>
-    <div class="card"><div class="label">Alerts recorded</div><div class="metric" id="alertCount">—</div></div>
-  </section>
+<div class="section"><h2>02 · Next run & schedule</h2><span class="small">GitHub scheduled workflow</span></div>
+<section class="grid two"><div class="metric"><div class="label">Next scheduled run (estimate)</div><div class="value sm" id="nextRun">—</div><div class="small">Schedule configured: every 5 minutes. GitHub may delay scheduled runs.</div></div><div class="metric"><div class="label">Last execution</div><div class="value sm" id="lastRun">—</div><div class="small" id="triggerType">Trigger: —</div></div></section>
 
-  <section class="grid">
-    <div class="card"><div class="label">Last successful check</div><div id="lastSuccess" style="font-weight:700;margin-top:8px">—</div></div>
-    <div class="card"><div class="label">Last workflow result</div><div id="runStatus" style="font-weight:700;margin-top:8px">—</div></div>
-    <div class="card"><div class="label">Latest check duration</div><div id="duration" style="font-weight:700;margin-top:8px">—</div></div>
-    <div class="card"><div class="label">Last check count</div><div id="lastCount" style="font-weight:700;margin-top:8px">—</div></div>
-  </section>
+<div class="section"><h2>03 · Latest run status</h2><a class="small" id="runLink" href="https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions" target="_blank" rel="noopener">Open full GitHub run history ↗</a></div>
+<section class="panel"><div class="statusgrid"><div class="statusitem"><strong>Overall monitor</strong><span id="monitorStatus" class="pill warn">Unknown</span></div><div class="statusitem"><strong>Dashboard publish</strong><span id="deployStatus" class="pill neutral">Not reported</span></div><div class="statusitem"><strong>Telegram test</strong><span id="telegramStatus" class="pill neutral">Not tested in latest run</span></div><div class="statusitem"><strong>Execution duration</strong><span id="duration">—</span></div><div class="statusitem"><strong>Run number / ID</strong><span id="runNumber">—</span></div><div class="statusitem"><strong>Started by</strong><span id="actor">—</span></div></div></section>
 
-  <div class="section"><h2>Latest failure / warning details</h2><span class="small" id="runId">No run details</span></div>
-  <section class="panel"><div class="panelhead"><strong>Workflow diagnostics</strong><a id="runLink" class="small" target="_blank" rel="noopener">Open run logs ↗</a></div>
-    <div style="padding:15px 17px"><div id="diagnosticText" class="small">No diagnostic information yet.</div><div id="failureText" class="error" style="margin-top:8px"></div></div>
-  </section>
+<div class="section"><h2>04 · Failure & diagnostics centre</h2><span class="small">Most recent recorded error</span></div>
+<section class="panel"><div class="panelhead"><strong id="diagnosticTitle">Workflow diagnostics</strong><span id="errorBadge" class="pill neutral">No failure recorded</span></div><div class="panelbody"><div id="diagnosticMessage" class="muted">No diagnostic information has been published yet.</div><div id="errorText" class="error" style="margin-top:9px"></div><div class="quicklinks" style="margin-top:13px"><a class="btn" id="logsBtn" href="https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions" target="_blank" rel="noopener">Open failed run logs ↗</a><a class="btn" href="https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/workflows/monitor.yml" target="_blank" rel="noopener">Start a fresh run ↗</a></div></div></section>
 
-  <div class="section"><h2>Missing results</h2><span class="small">Previously seen, currently absent from the dashboard snapshot</span></div>
-  <section class="panel"><div class="scroll"><table><thead><tr><th>Course / result</th><th>Result date</th><th>Last seen</th><th>Alert status</th></tr></thead><tbody id="missingRows"><tr><td colspan="4" class="empty">Loading…</td></tr></tbody></table></div></section>
+<div class="section"><h2>05 · Telegram notifications</h2><span class="small">Delivery status reported by workflow</span></div>
+<section class="grid two"><div class="metric"><div class="label">Latest Telegram test</div><div class="value sm" id="telegramTestAt">—</div><div class="small" id="telegramTestDetail">A successful test confirms Telegram API delivery.</div></div><div class="metric"><div class="label">Removal alerts in last check</div><div class="value sm" id="lastAlerts">—</div><div class="small">Alerts are sent when a previously tracked result is confirmed missing.</div></div></section>
 
-  <div class="section"><h2>Currently available results</h2><span class="small" id="availableLabel"></span></div>
-  <section class="panel"><div class="panelhead"><strong>Result directory snapshot</strong><input id="search" type="search" placeholder="Search course or result date…"></div><div class="scroll"><table><thead><tr><th>Serial</th><th>Course / result</th><th>Result date</th><th>Last seen</th><th>Status</th></tr></thead><tbody id="availableRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div></section>
+<div class="section"><h2>06 · Missing results</h2><span class="small">Previously seen entries absent from the latest successful snapshot</span></div>
+<section class="panel"><div class="scroll"><table><thead><tr><th>Course / result</th><th>Result date</th><th>Last seen</th><th>Detected at</th><th>Alert</th></tr></thead><tbody id="missingRows"><tr><td colspan="5" class="empty">Loading result history…</td></tr></tbody></table></div></section>
 
-  <footer>Auto-refreshes every 30 seconds. This dashboard is read-only; use “Open / Run monitor” to inspect logs or manually start a workflow. A scheduled GitHub Actions run is not a real-time 5–10 second service.</footer>
-</div>
+<div class="section"><h2>07 · Currently available results</h2><span class="small" id="availableLabel"></span></div>
+<section class="panel"><div class="panelhead"><strong>SPPU result directory snapshot</strong><input id="search" type="search" placeholder="Search course or result date…"></div><div class="scroll"><table><thead><tr><th>Serial</th><th>Course / result</th><th>Result date</th><th>Last seen</th><th>Status</th></tr></thead><tbody id="availableRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody></table></div></section>
+
+<div class="section"><h2>08 · Recent execution history</h2><span class="small">Latest run records published by monitor</span></div>
+<section class="panel"><div class="scroll"><table><thead><tr><th>Run</th><th>Time</th><th>Trigger</th><th>Monitor</th><th>Telegram test</th><th>Details</th></tr></thead><tbody id="historyRows"><tr><td colspan="6" class="empty">No run history has been published yet. Use GitHub run history for older executions.</td></tr></tbody></table></div></section>
+<div class="note" style="margin-top:17px">Dashboard refreshes every 30 seconds. “Next scheduled run” is an estimate only; GitHub Actions does not guarantee exact start times. This page cannot access private secrets or directly run privileged GitHub actions; use the recovery links above.</div>
+<footer>SPPU Result Monitor · Data is read from the latest published state/status files. If a field says “Not reported”, the workflow has not yet published that detail.</footer>
+</main>
 <script>
-const STATE_URL = "./data/state.json";
-const STATUS_URL = "./data/status.json";
-let available = [];
-const $ = id => document.getElementById(id);
-function fmt(value){if(!value)return "—";const d=new Date(value);return isNaN(d)?value:d.toLocaleString();}
-function esc(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function cell(value){return esc(value||"—");}
-function renderAvailable(){
- const q=$("search").value.trim().toLowerCase();
- const rows=available.filter(x=>(x.title+" "+x.result_date+" "+x.serial_number).toLowerCase().includes(q));
- $("availableLabel").textContent=`Showing ${rows.length} of ${available.length}`;
- $("availableRows").innerHTML=rows.length?rows.map(x=>`<tr><td>${cell(x.serial_number)}</td><td>${cell(x.title)}</td><td>${cell(x.result_date)}</td><td>${cell(fmt(x.last_seen_at))}</td><td><span class="pill ok">Available</span></td></tr>`).join(""):`<tr><td colspan="5" class="empty">No matching results.</td></tr>`;
-}
-async function load(){
- $("refreshBtn").textContent="↻ Refreshing…";
- try{
-  const [sr,rr]=await Promise.all([
-   fetch(STATE_URL+"?t="+Date.now(),{cache:"no-store"}),
-   fetch(STATUS_URL+"?t="+Date.now(),{cache:"no-store"})
-  ]);
-  if(!sr.ok)throw new Error("Could not load state.json (HTTP "+sr.status+").");
-  if(!rr.ok)throw new Error("Could not load status.json (HTTP "+rr.status+").");
-  const state=await sr.json(), status=await rr.json();
-  const all=Object.values(state.results||{});
-  available=all.filter(x=>!x.missing_alerted);
-  const missing=all.filter(x=>x.missing_alerted);
-  $("currentCount").textContent=status.current_result_count??state.last_result_count??available.length;
-  $("trackedCount").textContent=all.length;
-  $("removedCount").textContent=missing.length;
-  $("alertCount").textContent=missing.filter(x=>x.missing_detected_at).length;
-  $("lastSuccess").textContent=fmt(state.last_successful_check);
-  $("runStatus").innerHTML=status.check_outcome==="success"?'<span class="pill ok">Success</span>':status.check_outcome?'<span class="pill bad">'+cell(status.check_outcome)+'</span>':'<span class="pill warn">Unknown</span>';
-  $("duration").textContent=status.duration_seconds!=null?status.duration_seconds+" sec":"—";
-  $("lastCount").textContent=state.last_result_count??"—";
-  $("updatedText").textContent="Dashboard data updated "+fmt(status.updated_at);
-  const good=status.check_outcome==="success";
-  $("healthDot").className="dot "+(good?"ok":status.check_outcome?"bad":"");
-  $("healthText").textContent=good?"Monitor's latest workflow check succeeded":status.check_outcome?"Latest workflow check needs attention":"Monitor status is not yet available";
-  $("runId").textContent=status.run_id?"Run #"+status.run_id:"";
-  $("runLink").href=status.run_url||"https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions";
-  $("diagnosticText").textContent=status.message||"No additional diagnostic details recorded.";
-  $("failureText").textContent=status.error_summary||"";
-  $("missingRows").innerHTML=missing.length?missing.map(x=>`<tr><td>${cell(x.title)}</td><td>${cell(x.result_date)}</td><td>${cell(fmt(x.last_seen_at))}</td><td>${x.missing_alerted?'<span class="pill bad">Alert recorded</span>':'<span class="pill warn">Missing</span>'}</td></tr>`).join(""):`<tr><td colspan="4" class="empty">No missing results recorded.</td></tr>`;
-  renderAvailable();
- }catch(e){
-  $("healthDot").className="dot bad";$("healthText").textContent="Dashboard could not load monitoring data";
-  $("diagnosticText").textContent=e.message;
- }finally{$("refreshBtn").textContent="↻ Refresh";}
-}
-$("refreshBtn").addEventListener("click",load);
-$("search").addEventListener("input",renderAvailable);
-load();setInterval(load,30000);
-</script>
-</body>
-</html>
+const BASE='./data/';let allResults=[],history=[];const $=id=>document.getElementById(id);
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function fmt(v){if(!v)return '—';const d=new Date(v);return Number.isNaN(d.getTime())?String(v):d.toLocaleString();}
+function pill(id,text,kind='neutral'){const e=$(id);e.textContent=text;e.className='pill '+kind;}
+function renderTables(){const q=$('search').value.trim().toLowerCase();const available=allResults.filter(x=>!x.missing_alerted);const missing=allResults.filter(x=>x.missing_alerted);const filtered=available.filter(x=>(`${x.title||''} ${x.result_date||''} ${x.serial_number||''}`).toLowerCase().includes(q));$('availableLabel').textContent=`Showing ${filtered.length} of ${available.length}`;$('availableRows').innerHTML=filtered.length?filtered.map(x=>`<tr><td>${esc(x.serial_number||'—')}</td><td>${esc(x.title||'—')}</td><td>${esc(x.result_date||'—')}</td><td>${esc(fmt(x.last_seen_at))}</td><td><span class="pill ok">Available</span></td></tr>`).join(''):`<tr><td colspan="5" class="empty">No matching available results.</td></tr>`;$('missingRows').innerHTML=missing.length?missing.map(x=>`<tr><td>${esc(x.title||'—')}</td><td>${esc(x.result_date||'—')}</td><td>${esc(fmt(x.last_seen_at))}</td><td>${esc(fmt(x.missing_detected_at))}</td><td><span class="pill ${x.missing_alerted?'bad':'warn'}">${x.missing_alerted?'Alert recorded':'Pending'}</span></td></tr>`).join(''):`<tr><td colspan="5" class="empty">No missing results recorded.</td></tr>`;}
+function renderHistory(rows){$('historyRows').innerHTML=rows.length?rows.slice(0,15).map(x=>`<tr><td>${esc(x.run_number||x.run_id||'—')}</td><td>${esc(fmt(x.updated_at))}</td><td>${esc(x.event_name||'—')}</td><td><span class="pill ${x.check_outcome==='success'?'ok':'bad'}">${esc(x.check_outcome||'unknown')}</span></td><td>${esc(x.telegram_test_outcome||'not tested')}</td><td>${x.run_url?`<a href="${esc(x.run_url)}" target="_blank" rel="noopener">Open ↗</a>`:'—'}</td></tr>`).join(''):`<tr><td colspan="6" class="empty">No run history published yet. Older runs remain available in GitHub Actions.</td></tr>`;}
+async function load(){ $('refresh').textContent='↻ Refreshing…';try{const [s,r,h]=await Promise.all([fetch(BASE+'status.json?t='+Date.now(),{cache:'no-store'}),fetch(BASE+'state.json?t='+Date.now(),{cache:'no-store'}),fetch(BASE+'history.json?t='+Date.now(),{cache:'no-store'}).catch(()=>null)]);if(!s.ok)throw Error(`status.json could not load (HTTP ${s.status})`);if(!r.ok)throw Error(`state.json could not load (HTTP ${r.status})`);const status=await s.json(),state=await r.json();let hist=[];if(h&&h.ok){try{hist=await h.json()}catch(_){hist=[]}}history=Array.isArray(hist)?hist:[];allResults=Object.values(state.results||{});const available=allResults.filter(x=>!x.missing_alerted),missing=allResults.filter(x=>x.missing_alerted);$('currentCount').textContent=status.current_result_count??state.last_result_count??(state.initialized?available.length:'—');$('trackedCount').textContent=allResults.length||'—';$('removedCount').textContent=missing.length;$('alertCount').textContent=missing.filter(x=>x.missing_alerted).length;$('lastRun').textContent=fmt(status.updated_at||state.last_successful_check);$('triggerType').textContent='Trigger: '+(status.event_name||'Not reported');$('runLink').href=status.run_url||'https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions';$('logsBtn').href=status.run_url||'https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions';$('runNumber').textContent=status.run_number||status.run_id||'—';$('actor').textContent=status.actor||'—';$('duration').textContent=status.duration_seconds!=null?status.duration_seconds+' sec':'Not reported';pill('monitorStatus',status.check_outcome||'Unknown',status.check_outcome==='success'?'ok':status.check_outcome==='failure'?'bad':'warn');const deployLabel=status.deploy_outcome==='not_reported_in_monitor_job'?'Check workflow run':(status.deploy_outcome||'Not reported');pill('deployStatus',deployLabel,status.deploy_outcome==='success'?'ok':status.deploy_outcome==='failure'?'bad':'neutral');pill('telegramStatus',status.telegram_test_outcome==='success'?'Test passed':status.telegram_test_outcome==='failure'?'Test failed':'Not tested in latest run',status.telegram_test_outcome==='success'?'ok':status.telegram_test_outcome==='failure'?'bad':'neutral');$('telegramTestAt').textContent=status.telegram_test_at?fmt(status.telegram_test_at):(status.telegram_test_outcome==='success'?'Passed in latest run':'Not reported');$('telegramTestDetail').textContent=status.telegram_test_outcome==='success'?'Telegram accepted the test message.':status.telegram_test_outcome==='failure'?'Telegram test failed; inspect workflow logs.':'The previous successful Telegram test is not included in this status record.';$('lastAlerts').textContent=state.last_removal_count??'—';$('diagnosticTitle').textContent=status.check_outcome==='failure'?'Monitoring failure': 'Workflow diagnostics';$('diagnosticMessage').textContent=status.message||'No diagnostic information published.';$('errorText').textContent=status.error_summary||'';pill('errorBadge',status.error_summary?'Error recorded':'No failure recorded',status.error_summary?'bad':'ok');const dot=$('healthDot');const stale=status.updated_at?((Date.now()-new Date(status.updated_at).getTime())>12*60*1000):true;const good=status.check_outcome==='success'&&!stale;dot.className='dot '+(good?'ok':status.check_outcome==='failure'||stale?'bad':'');$('healthText').textContent=good?'Monitor healthy · latest check succeeded':stale?'Monitor data is stale or has not been published recently':'Latest monitor check needs attention';$('freshness').textContent='Published data updated '+fmt(status.updated_at);const base=status.updated_at||state.last_successful_check;if(base){const d=new Date(base);const next=new Date(d);next.setMinutes(Math.floor(next.getMinutes()/5)*5+5,0,0);$('nextRun').textContent=fmt(next.toISOString())}else $('nextRun').textContent='Waiting for first successful run';renderTables();renderHistory(history);}catch(e){$('healthDot').className='dot bad';$('healthText').textContent='Dashboard could not load monitoring data';$('freshness').textContent=e.message;$('diagnosticMessage').textContent=e.message;$('errorText').textContent='Check that docs/data/status.json and docs/data/state.json are valid JSON and deployed.';pill('errorBadge','Data loading error','bad');}finally{$('refresh').textContent='↻ Refresh data';}}
+$('refresh').addEventListener('click',load);$('search').addEventListener('input',renderTables);load();setInterval(load,30000);
+</script></body></html>
