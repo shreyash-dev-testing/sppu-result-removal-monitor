@@ -4,6 +4,12 @@ on:
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
+    inputs:
+      send_telegram_test:
+        description: "Send a Telegram test message after the monitoring run"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -41,6 +47,66 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: python monitor.py
 
+      - name: Send Telegram test notification
+        if: github.event_name == 'workflow_dispatch' && inputs.send_telegram_test
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          chat_id = os.environ["TELEGRAM_CHAT_ID"]
+          url = f"https://api.telegram.org/bot{token}/sendMessage"
+          response = requests.post(
+              url,
+              json={
+                  "chat_id": chat_id,
+                  "text": "✅ SPPU Result Monitor test notification\n\nTelegram connection is working. Your bot is configured to alert you when a previously listed result is confirmed missing.",
+                  "disable_web_page_preview": True,
+              },
+              timeout=20,
+          )
+          response.raise_for_status()
+          payload = response.json()
+          if not payload.get("ok"):
+              raise SystemExit(f"Telegram API error: {payload}")
+          print("Telegram test notification sent successfully.")
+          PY
+
+      - name: Notify Telegram if monitoring failed
+        if: steps.check.outcome != 'success'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RUN_ID: ${{ github.run_id }}
+          REPOSITORY: ${{ github.repository }}
+          SERVER_URL: ${{ github.server_url }}
+        run: |
+          python - <<'PY'
+          import os, requests
+          token = os.getenv("TELEGRAM_BOT_TOKEN", "")
+          chat_id = os.getenv("TELEGRAM_CHAT_ID", "")
+          if not token or not chat_id:
+              raise SystemExit("Telegram secrets are missing; cannot send failure alert.")
+          run_url = f"{os.getenv('SERVER_URL','https://github.com')}/{os.getenv('REPOSITORY','')}/actions/runs/{os.getenv('RUN_ID','')}"
+          message = (
+              "⚠️ SPPU RESULT MONITOR FAILED\n\n"
+              "The latest monitoring check did not complete successfully. "
+              "No deletion conclusion was made from this failed check.\n\n"
+              f"Inspect logs and rerun: {run_url}"
+          )
+          response = requests.post(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              json={"chat_id": chat_id, "text": message, "disable_web_page_preview": True},
+              timeout=20,
+          )
+          response.raise_for_status()
+          if not response.json().get("ok"):
+              raise SystemExit("Telegram rejected the failure notification.")
+          print("Telegram failure notification sent.")
+          PY
+
       - name: Write dashboard status
         if: always()
         env:
@@ -50,7 +116,6 @@ jobs:
           RUN_ATTEMPT: ${{ github.run_attempt }}
           REPOSITORY: ${{ github.repository }}
           SERVER_URL: ${{ github.server_url }}
-          STARTED_AT: ${{ github.event.repository.updated_at }}
         run: |
           python - <<'PY'
           import json, os
@@ -58,6 +123,13 @@ jobs:
           outcome = os.getenv("CHECK_OUTCOME", "unknown")
           run_id = os.getenv("RUN_ID", "")
           repo = os.getenv("REPOSITORY", "")
+          result_count = None
+          try:
+              with open("data/state.json", encoding="utf-8") as f:
+                  state = json.load(f)
+              result_count = state.get("last_result_count", len(state.get("results", {})))
+          except Exception:
+              pass
           data = {
               "check_outcome": outcome,
               "job_status": os.getenv("JOB_STATUS", "unknown"),
@@ -71,13 +143,13 @@ jobs:
               "run_id": run_id,
               "run_attempt": os.getenv("RUN_ATTEMPT", ""),
               "run_url": f"{os.getenv('SERVER_URL','https://github.com')}/{repo}/actions/runs/{run_id}" if run_id else "",
-              "current_result_count": None,
+              "current_result_count": result_count,
               "duration_seconds": None
           }
           os.makedirs("docs/data", exist_ok=True)
           with open("docs/data/status.json", "w", encoding="utf-8") as f:
               json.dump(data, f, indent=2)
-              f.write("\\n")
+              f.write("\n")
           PY
           if [ -f data/state.json ]; then cp data/state.json docs/data/state.json; fi
 
