@@ -1,5 +1,14 @@
 [
   {
+    "run_id": "49463812086",
+    "run_number": "21",
+    "updated_at": "2026-12-15T04:32:22+00:00",
+    "event_name": "workflow_dispatch",
+    "check_outcome": "success",
+    "telegram_test_outcome": "skipped",
+    "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/49463812086"
+  },
+  {
     "run_id": "49453987273",
     "run_number": "20",
     "updated_at": "2026-12-15T03:19:14+00:00",
