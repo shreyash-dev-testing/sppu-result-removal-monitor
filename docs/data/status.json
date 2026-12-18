@@ -6,13 +6,13 @@
   "telegram_test_at": null,
   "message": "The monitoring step did not complete. Open the run logs for the exact error.",
   "error_summary": "Monitoring step outcome: failure",
-  "updated_at": "2026-12-18T10:56:29+00:00",
-  "run_id": "50280289741",
-  "run_number": "126",
-  "run_attempt": "2",
+  "updated_at": "2026-12-18T11:00:51+00:00",
+  "run_id": "50281249441",
+  "run_number": "127",
+  "run_attempt": "1",
   "event_name": "workflow_dispatch",
   "actor": "shreyash-dev-testing",
-  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/50280289741",
+  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/50281249441",
   "current_result_count": 521,
   "duration_seconds": null
 }
