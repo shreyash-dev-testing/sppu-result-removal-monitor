@@ -6,13 +6,13 @@
   "telegram_test_at": null,
   "message": "SPPU dashboard fetch and comparison completed successfully.",
   "error_summary": "",
-  "updated_at": "2026-12-22T06:21:31+00:00",
-  "run_id": "50989399916",
-  "run_number": "273",
+  "updated_at": "2026-12-22T07:34:57+00:00",
+  "run_id": "51001485261",
+  "run_number": "274",
   "run_attempt": "1",
   "event_name": "schedule",
   "actor": "shreyash-dev-testing",
-  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/50989399916",
+  "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/51001485261",
   "current_result_count": 526,
   "duration_seconds": null
 }
