@@ -1,5 +1,14 @@
 [
   {
+    "run_id": "51738956725",
+    "run_number": "370",
+    "updated_at": "2026-12-25T06:23:03+00:00",
+    "event_name": "schedule",
+    "check_outcome": "success",
+    "telegram_test_outcome": "skipped",
+    "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/51738956725"
+  },
+  {
     "run_id": "51732658262",
     "run_number": "369",
     "updated_at": "2026-12-25T05:33:28+00:00",
@@ -169,14 +178,5 @@
     "check_outcome": "success",
     "telegram_test_outcome": "skipped",
     "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/51631755977"
-  },
-  {
-    "run_id": "51624702334",
-    "run_number": "350",
-    "updated_at": "2026-12-24T16:27:37+00:00",
-    "event_name": "schedule",
-    "check_outcome": "success",
-    "telegram_test_outcome": "skipped",
-    "run_url": "https://github.com/shreyash-dev-testing/sppu-result-removal-monitor/actions/runs/51624702334"
   }
 ]
